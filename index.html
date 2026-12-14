@@ -6,7 +6,8 @@
 <title>Toe &amp; Moraine Mapper</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<!-- bump ?v= on each release so browsers fetch the new app.js and style.css with the new page -->
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="map"></div>
@@ -15,10 +16,21 @@
   <div class="row">
     <button id="mSelect" class="mode on">Select</button>
     <button id="mAdd" class="mode">Add toe</button>
-    <button id="undo" title="Undo the last edit or label">Undo</button>
+    <button id="mTerm" class="mode" title="Mark where a sampled ICE-D moraine ended, then link its boulders">Add terminus</button>
+    <button id="undo" title="Undo the last edit, label or terminus change">Undo</button>
   </div>
   <div class="row">
-    <input id="goto" size="22" placeholder="go to: toe, ICE-D site or sample, lat,lon">
+    <input id="goto" size="22" placeholder="go to: toe, terminus, ICE-D site or sample, lat,lon">
+  </div>
+  <div class="row" id="ageBox">
+    <div><span class="agelbl">ICE-D age</span>
+      <input id="ageLo" type="number" min="0" step="any" title="Youngest age shown (ka)"> –
+      <input id="ageHi" type="number" min="0" step="any" placeholder="∞" title="Oldest age shown (ka); empty for no limit"> ka
+      <button id="ageAll" title="Show boulders of every age">All</button></div>
+    <div class="range"><div id="ageFill"></div>
+      <input id="ageLoR" type="range" min="0" max="1000" step="1" aria-label="Youngest ICE-D age shown">
+      <input id="ageHiR" type="range" min="0" max="1000" step="1" aria-label="Oldest ICE-D age shown"></div>
+    <div class="small"><label><input id="ageUnd" type="checkbox" checked> undated</label> · <span id="ageN"></span></div>
   </div>
   <div id="sel" class="row hidden"></div>
   <div class="row">
@@ -35,6 +47,6 @@
 <div id="status"></div>
 <div id="legend"></div>
 <script src="vendor/leaflet/leaflet.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
